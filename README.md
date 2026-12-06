@@ -8,13 +8,11 @@ legally-dumped ROM and regenerate locally.
 
 ## What "static recompilation" means here
 
-The game's Z80 machine code is translated **ahead of time** into C and compiled
-to a native binary — it is not interpreted at runtime. The rest of the Game Gear
-(VDP with the GG palette/viewport, SN76489 stereo sound, controller/system
-ports, the Sega mapper) is modeled by the
-[smsggrecomp](https://github.com/mstan/smsggrecomp) runtime. Computed jumps require generated coverage; an unsupported
-native target stops with a coverage error. You supply your own legally-dumped copy of the ROM; it is **never**
-redistributed here.
+The game's Z80 code is compiled ahead of time into native C. The native path is
+the default; a linked interpreter executes and counts targets outside generated
+coverage so play can continue. The shared runtime emulates the VDP, SN76489
+sound, controller/system ports and Sega mapper. You supply the original ROM;
+it is never redistributed here.
 
 ## Status
 
@@ -22,7 +20,7 @@ redistributed here.
 
 ## Screenshots
 
-Recompiled native build (no emulator), captured running the .gg ROM:
+Recompiled build, captured with the original Game Gear ROM supplied at runtime:
 
 | Title | Gameplay |
 |---|---|
@@ -107,7 +105,7 @@ every license notice under `licenses/`, then writes
 | `build.ps1` | Regenerate from your ROM + build the windowed exe. |
 | `packaging/` | Release README template for the shared packager. |
 | `smsggrecomp/` | Pinned engine submodule used to build the game. |
-| `generated/` | Recompiler output (gitignored; regenerated from your ROM). |
+| `build/generated/` | Recompiler output in the selected build tree (gitignored). |
 
 ## License
 
